@@ -6,12 +6,12 @@
 <meta name="claude:search" content="Playable 3D browser game for the Chef Wajan food channel, in Indonesian. Run through a night market as a wok-headed chef, grab the right ingredients, cook them on the beat and feed Kenyang before his stomach runs out. Seven days, seven dishes, a myth-or-fact question after each. Third-person city runner, delivery and cooking game for phones and keyboards.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#2A1A52">
-<meta name="description" content="Kenyang udah laper banget! Kejar bahannya, masak di wajan raksasa, dan lihat nilai dari Ibu. Game gratis dari Chef Wajan.">
+<meta name="description" content="Kenyang udah laper banget! Kejar bahannya, jelajahi kota kuliner, dan main catur lawan Kenyang. Game gratis dari Chef Wajan.">
 <link rel="canonical" href="https://chefwajan.github.io/main/">
 <link rel="icon" href="../icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kenyang Kelaperan! Game Chef Wajan">
-<meta property="og:description" content="7 hari, 7 masakan, 1 wajan. Berapa nilai kamu dari Ibu?">
+<meta property="og:description" content="Masak, jelajahi kota, dan main catur lawan Kenyang. Gratis!">
 <meta property="og:url" content="https://chefwajan.github.io/main/">
 <meta property="og:image" content="https://chefwajan.github.io/main/preview.jpg">
 <meta property="og:locale" content="id_ID">
@@ -51,20 +51,22 @@ button:focus-visible,a.btn:focus-visible{outline:4px solid #fff;outline-offset:3
 #title h1{font-size:clamp(46px,14.5vw,104px);text-align:center;transform:rotate(-3deg);filter:drop-shadow(0 6px 0 var(--ink))}
 #title h1 b{color:var(--yel);display:block;font-weight:900}
 #title .sub{background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px;margin-top:14px;text-align:center}
-#title .cast{position:absolute;left:0;right:0;bottom:176px;height:min(40vh,370px);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#title .cast{position:absolute;left:0;right:0;bottom:244px;height:min(34vh,340px);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 #title .cast svg{height:100%;width:auto}#title .cast .k{height:46%;margin-left:-4%}
 @keyframes bob{50%{transform:translateY(-9px)}}
 #title .cast .w{animation:bob 1.1s ease-in-out infinite}#title .cast .k{animation:bob .8s ease-in-out infinite}
 #title .btns{width:100%;max-width:420px;display:grid;gap:12px;z-index:1}
 #title .btns .go{font-size:26px;min-height:66px}
 #title .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#bYt{margin-top:8px;min-height:44px;padding:6px 16px;font-size:16px;gap:9px;border-radius:99px;background:#fff;z-index:2}#bYt i{width:0;height:0;border:9px solid transparent;border-left:15px solid var(--red);border-right:0}
+#title .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#title .two button{font-size:18px;min-height:56px;padding:8px 6px}
 #title .row button{font-size:14px;min-height:48px;padding:8px 4px}
 @media (orientation:landscape) and (max-height:560px){#title{padding-top:12px}#title h1{font-size:15vh}#title .cast{bottom:10px;height:62vh;justify-content:flex-start;left:3vw}#title .btns{max-width:300px;margin-left:auto}}
 </style>
 <div class="scr" id="title">
-  <div style="display:flex;flex-direction:column;align-items:center;z-index:1"><h1 class="out">KENYANG<b>KELAPERAN!</b></h1><div class="sub">7 hari, 7 masakan, 1 wajan</div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;z-index:1"><h1 class="out">KENYANG<b>KELAPERAN!</b></h1><div class="sub">Masak, jelajah kota, main catur</div><button id="bYt"><i></i>Tonton Chef Wajan</button></div>
   <div class="cast" id="cast"></div>
-  <div class="btns"><button class="go" id="bGo">MAIN</button><div class="row"><button class="plain" id="bDays">Pilih hari</button><button class="plain" id="bHats">Kostum</button><button class="plain" id="bMute">Suara: nyala</button></div></div>
+  <div class="btns"><button class="go" id="bGo">MAIN</button><div class="two"><button class="red" id="bJel">JELAJAH KOTA</button><button class="red" id="bCat">CATUR</button></div><div class="row"><button class="plain" id="bDays">Pilih hari</button><button class="plain" id="bHats">Kostum</button><button class="plain" id="bMute">Suara: nyala</button></div></div>
 </div>
 
 <style>
@@ -117,16 +119,23 @@ button:focus-visible,a.btn:focus-visible{outline:4px solid #fff;outline-offset:3
 #jump{position:absolute;right:20px;bottom:30px;width:92px;height:92px;border-radius:50%;pointer-events:auto;font-size:17px;padding:0;touch-action:none}
 #stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid rgba(255,255,255,.75);background:rgba(31,26,23,.28);left:86px;bottom:26px;opacity:.75}
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--yel);border:4px solid var(--ink)}
+#act{position:absolute;right:16px;bottom:140px;min-width:132px;min-height:64px;font-size:20px;pointer-events:auto;display:none;touch-action:none;border-radius:20px}#act.on{display:inline-flex;animation:muncul .22s}@keyframes muncul{0%{transform:scale(.4)}70%{transform:scale(1.12)}}
+#bub{position:absolute;left:0;top:0;max-width:210px;width:max-content;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:7px 12px;font-weight:800;font-size:15px;line-height:1.25;text-align:center;display:none}#bub.on{display:block}#bub::after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#jl{display:none;flex-direction:column;gap:6px;align-items:flex-end}#jl span{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 12px 3px 5px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px}#jl em{font-style:normal;font-variant-numeric:tabular-nums}#jl .i{width:22px;height:22px;border:3px solid var(--ink);border-radius:50%;background:var(--yel)}#jl .k{background:#F08A2C;border-radius:50% 50% 45% 45%;clip-path:polygon(0 0,28% 26%,72% 26%,100% 0,100% 100%,0 100%)}
+#hud.jel #msg{top:41%}#hud.jel #belly,#hud.jel #need{display:none}#hud.jel #jl{display:flex}#hud.dlm #map,#hud.dlm #mk,#hud.dlm #spd{display:none}
+#tirai{position:fixed;inset:0;background:var(--dusk);opacity:0;pointer-events:none;transition:opacity .22s;z-index:4}#tirai.on{opacity:1}
+#kaGbr{width:170px;height:170px;border:5px solid var(--ink);border-radius:50%;margin:4px auto 10px;display:block;animation:muncul .4s}#kaKe{display:inline-block;background:var(--yel);border:3px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:900;margin:12px 0 16px}
+#aGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}#aGrid div{border:3px solid var(--ink);border-radius:14px;background:#D9CFBE;padding:4px;text-align:center;font-weight:800;font-size:12px;line-height:1.15;min-height:88px}#aGrid canvas{width:54px;height:54px;display:block;margin:0 auto 2px}
 #keys{position:absolute;left:20px;bottom:22px;color:#fff;font-weight:800;font-size:15px;text-shadow:0 2px 0 var(--ink)}
 @media (hover:hover) and (pointer:fine){#stick,#jump{display:none}}@media not ((hover:hover) and (pointer:fine)){#keys{display:none}}
-@media (orientation:landscape) and (max-height:560px){#need{flex-direction:row}#need div{width:40px;height:40px}#map{width:84px;height:84px}}
+@media (orientation:landscape) and (max-height:560px){#side{flex-direction:row-reverse;align-items:flex-start}#jl{flex-direction:row}#title .btns{gap:7px;margin-top:-26px}#title .btns .go{min-height:50px;font-size:22px}#title .two button{min-height:44px;font-size:15px}#title .row button{min-height:42px}#title h1{font-size:13vh!important}#bYt{min-height:38px;margin-top:5px}#need{flex-direction:row}#need div{width:40px;height:40px}#map{width:84px;height:84px}}
 </style>
 <div id="hud">
   <div id="belly"><span id="hFace" style="display:contents"></span><div class="b"><i id="hBar"></i></div></div>
   <div id="need"></div>
-  <div id="side"><canvas id="map" width="208" height="208"></canvas><div id="krp"><span id="kIco" style="display:contents"></span><span id="kNum">0</span></div><button id="bPause" aria-label="Jeda"></button></div>
+  <div id="side"><canvas id="map" width="208" height="208"></canvas><div id="jl"><span><b class="i s"></b><em id="nStk">0/16</em></span><span><b class="i k"></b><em id="nKcg">0/8</em></span></div><div id="krp"><span id="kIco" style="display:contents"></span><span id="kNum">0</span></div><button id="bPause" aria-label="Jeda"></button></div>
   <div id="spd"></div><div id="mk"></div><div id="msg" class="out"></div><div id="talk"></div>
-  <div id="hand"><span class="t">Geser jempol buat lari.</span> Ikuti jejak kuning!</div><div id="stick"><i></i></div><button id="jump">LOMPAT</button><div id="keys">WASD atau panah: lari. Spasi: lompat. P: jeda.</div>
+  <div id="bub"></div><button id="act" class="red"></button><div id="hand"><span class="t">Geser jempol buat lari.</span> Ikuti jejak kuning!</div><div id="stick"><i></i></div><button id="jump">LOMPAT</button><div id="keys">WASD atau panah: lari. Spasi: lompat. E: masuk. P: jeda.</div>
 </div>
 
 <style>
@@ -158,8 +167,34 @@ button:focus-visible,a.btn:focus-visible{outline:4px solid #fff;outline-offset:3
   <div class="stack"><button id="bNext">HARI BERIKUTNYA</button><a class="btn red" id="aEp" target="_blank" rel="noopener">Tonton episodenya</a><div class="pair"><button class="plain" id="bAgain">Ulangi</button><button class="plain" id="bShare">Tantang teman</button></div></div></div></div>
 
 <div class="scr dim" id="fail"><div class="card" style="text-align:center"><div style="width:150px;margin:0 auto 8px" id="fFace"></div><h2>Kenyang pingsan!</h2><p style="margin:10px 0 16px" id="fTxt"></p><div class="stack"><button class="red" id="bCont">LANJUT, +30 DETIK</button><button id="bRetry">ULANG DARI AWAL</button><button class="plain" id="bHome">Menu</button></div></div></div>
-<div class="scr dim" id="pause"><div class="card" style="text-align:center"><h2>Istirahat dulu</h2><p style="margin:10px 0 16px">Kompornya aman, udah dimatiin.</p><div class="stack"><button id="bResume">LANJUT</button><button class="plain" id="bMute2">Suara: nyala</button><button class="plain" id="bQuit">Menu</button></div></div></div>
+<div class="scr dim" id="pause"><div class="card" style="text-align:center"><h2>Istirahat dulu</h2><p style="margin:10px 0 16px">Kompornya aman, udah dimatiin.</p><div class="stack"><button id="bResume">LANJUT</button><button class="plain hide" id="bAlb">Album stiker</button><button class="plain hide" id="bSky">Ganti langit</button><button class="plain" id="bMute2">Suara: nyala</button><button class="plain" id="bQuit">Menu</button></div></div></div>
 
+<style>
+#catur{pointer-events:none;padding:10px;justify-content:space-between;z-index:3}#catur button{pointer-events:auto}
+#cTop{width:100%;max-width:720px;display:flex;gap:8px;align-items:flex-start}#cTop button{min-height:46px;padding:6px 12px;font-size:15px;background:#fff;box-shadow:0 3px 0 var(--ink)}
+#cTurn{flex:1;text-align:center;background:var(--yel);border:4px solid var(--ink);border-radius:99px;padding:8px 10px;font-weight:900;font-size:16px;line-height:1.2}
+#cTurn.lawan{background:#F29E38}#cTurn.skak{background:var(--red);color:#fff}
+#cBot{width:100%;max-width:520px;display:grid;gap:8px}#cBot .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#cBot button{font-size:15px;min-height:52px;padding:8px 4px}#cBot button:disabled{opacity:.45}
+.cap{height:26px;display:flex;align-items:center;gap:1px;padding:0 4px;font-weight:900;color:#fff;font-size:15px;text-shadow:0 2px 0 var(--ink)}.cap img{width:22px;height:26px;object-fit:contain;margin-right:-7px}.cap b{margin-left:13px}
+#cSay{position:absolute;left:50%;top:0;max-width:240px;width:max-content;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:7px 13px;font-weight:800;font-size:15px;line-height:1.25;text-align:center;opacity:0;transition:opacity .2s}#cSay.on{opacity:1}
+#cset .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}#cset .lv button{flex-direction:column;gap:4px;background:#fff;font-size:15px;padding:8px 4px;box-shadow:0 3px 0 var(--ink)}#cset .lv small{font-weight:600;font-size:12px;letter-spacing:0}#cset .lv .cur{background:#8ED46F}#cset .lv svg{width:58px;height:58px}#cset h3{font-size:16px;font-weight:900;margin-top:12px}
+#cset .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}#cset .two button{background:#fff;font-size:15px;padding:8px 6px;box-shadow:0 3px 0 var(--ink)}#cset .two .cur{background:#8ED46F}
+#cpro .r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}#cpro button{background:#fff;padding:6px;flex-direction:column;font-size:13px}#cpro img{width:52px;height:62px;object-fit:contain}
+#chas svg{height:150px;width:auto}
+@media (orientation:landscape) and (max-height:560px){#cBot{position:absolute;right:10px;bottom:10px;width:190px}#cBot .r{grid-template-columns:1fr}#cTop{max-width:none}#cBot button{min-height:42px}}
+</style>
+<div class="scr" id="catur"><div id="cSay"></div><div id="cTop"><button id="cKel">Keluar</button><div id="cTurn"></div><button id="cLihat">2D</button></div>
+<div id="cBot"><div class="cap" id="cap1"></div><div class="cap" id="cap2"></div><div class="r"><button class="plain" id="cUndo">MUNDUR</button><button id="cHint">BISIKAN IBU</button><button class="plain" id="cBaru">BARU</button></div></div></div>
+<div class="scr dim" id="cset"><div class="card"><h2>Kenyang vs Chef Wajan</h2><h3>Lawan siapa?</h3><div class="two" id="cMode"><button data-v="1">Lawan komputer</button><button data-v="2">Berdua, satu HP</button></div>
+<div id="cAI"><h3>Kenyang-nya lagi gimana?</h3><div class="lv" id="cLv"></div><h3>Kamu jadi siapa?</h3><div class="two" id="cSisi"><button data-v="1">Chef Wajan (jalan dulu)</button><button data-v="-1">Kenyang</button></div></div>
+<div class="stack"><button id="cMulai">MULAI!</button><button class="red hide" id="cLanjut">LANJUTIN YANG TADI</button><button class="plain" id="cBatal">Balik</button></div></div></div>
+<div class="scr dim" id="cpro"><div class="card"><h2>Pion naik pangkat!</h2><p style="margin-top:6px">Mau jadi apa?</p><div class="r" id="cPil"></div></div></div>
+<div class="scr dim" id="chas"><div class="card" style="text-align:center"><div id="hFc"></div><h2 id="hJd"></h2><p id="hTx" style="margin:8px 0 14px;font-weight:800"></p><div class="stack"><button id="hLagi">MAIN LAGI</button><button class="red" id="hShare">Tantang teman</button><button class="plain" id="hYt">Tonton Chef Wajan</button><button class="plain" id="hLihat">Lihat papan</button><button class="plain" id="hKel">Keluar</button></div></div></div>
+<div id="tirai"></div>
+<style>#tv{z-index:9}#tvG{width:100%;aspect-ratio:16/9;border:4px solid var(--ink);border-radius:16px;display:block;margin-bottom:12px}</style>
+<div class="scr dim" id="tv"><div class="card" style="text-align:center"><canvas id="tvG" width="640" height="360"></canvas><h2 id="tvJ" style="font-size:26px"></h2><p style="margin:8px 0 14px">Videonya terbuka di YouTube. Permainanmu tetap tersimpan.</p><div class="stack"><a class="btn red" id="tvA" target="_blank" rel="noopener">TONTON DI YOUTUBE</a><button class="plain" id="tvX">Lanjut main</button></div></div></div>
+<div class="scr dim" id="kartu"><div class="card" style="text-align:center"><canvas id="kaGbr" width="260" height="260"></canvas><h2 id="kaNama"></h2><p id="kaIsi" style="margin-top:8px;font-size:17px"></p><div id="kaKe"></div><div class="stack"><button id="bKa">MANTAP!</button></div></div></div>
+<div class="scr dim" id="album"><div class="card"><h2>Album stiker</h2><div id="aGrid"></div><p id="aKcg" style="font-weight:800;margin-bottom:12px"></p><div class="stack"><button class="plain" id="bAlb2">Balik</button></div></div></div>
 <style>#fin .avg{font-size:96px;font-weight:900;letter-spacing:-.06em;line-height:1.05;color:var(--red)}#fin .face{display:flex;justify-content:center;align-items:flex-end;height:150px;margin-bottom:6px}#fin .face svg{height:100%}#fin .seven{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}#fin .seven div{border:3px solid var(--ink);border-radius:9px;background:#fff;font-weight:900;font-size:14px;padding:5px 0}</style>
 <div class="scr dim" id="fin"><div class="card" style="text-align:center"><div class="face" id="nFace"></div><h2>7 hari beres!</h2><div class="avg" id="nAvg"></div><p id="nSay" style="font-weight:800"></p><div class="seven" id="nSeven"></div><div class="stack"><a class="btn red" id="aSub" target="_blank" rel="noopener">Lihat channel Chef Wajan</a><button id="bShare2">Tantang teman</button><button class="plain" id="bHome2">Menu</button></div></div></div>
 
